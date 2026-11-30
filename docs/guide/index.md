@@ -6,13 +6,13 @@ Write and read offline, with no ads or data collection. **Android** and **iOS** 
 
 ## What it does
 
-- **Write entries**: the rich-text editor mixes text with images, audio and video, and supports Markdown.
-- **Find entries again**: full-text search, filtering by category, a calendar timeline, and a trash for anything you delete.
-- **Record your life**: choose from five mood levels, review mood insights, save places, log the weather, and revisit your footprints on a map.
+- **Write entries**: the native Flutter rich-text editor mixes text with images, audio, video, and file attachments, and supports Markdown shortcuts.
+- **Find entries again**: full-text search, categories and tags, a calendar timeline, and a trash for anything you delete.
+- **Record your life**: choose from five mood levels, review mood insights, save places, log the weather, revisit your footprints on a map, and set local writing reminders.
 - **Take your data with you**: export to Markdown, Word, PDF or long images, or back up and restore your whole diary.
 - **Sync across devices**: sync over WebDAV, S3 / MinIO or your local network (LAN), with optional end-to-end encryption.
 - **Stay private**: an app lock (password + biometrics), encrypted sync, and local-only storage.
-- **Assistant**: connect an OpenAI- or Anthropic-compatible provider, including a self-hosted service; semantic search runs offline after downloading its model.
+- **Assistant & MCP**: connect an OpenAI- or Anthropic-compatible provider (or hide the assistant if you prefer not to use it), run semantic search offline after downloading its model, or connect external MCP clients on Android.
 
 ## Design principles
 
@@ -22,7 +22,7 @@ Write and read offline, with no ads or data collection. **Android** and **iOS** 
 
 ## Current version
 
-The latest release is **2.9.2**. Recent updates add five-level moods and mood insights, a rebuilt editor and calendar, storage management, and a configurable model download source. See the [release notes](https://github.com/ZhuJHua/moodiary/releases/tag/v2.9.2) and [changelog](https://github.com/ZhuJHua/moodiary/blob/develop/CHANGELOG.md).
+The latest release is **2.10.0**. Recent updates include a rebuilt native Flutter editor without a separate title field, synced tags, local writing reminders, a local MCP server on Android, an option to hide the AI assistant, pull-to-sync, file attachments in the library, and place merging. See the [release notes](https://github.com/ZhuJHua/moodiary/releases/tag/v2.10.0) and [changelog](https://github.com/ZhuJHua/moodiary/blob/develop/CHANGELOG.md).
 
 ## Get involved
 

@@ -28,14 +28,21 @@ Chat and diary tool calls are handled by your configured provider — on-device 
 
 The assistant can call a set of controlled tools to work with your diary:
 
-- Query and semantically search your diary;
-- Create, update, and delete entries and categories;
-- Remember preferences you tell it;
-- Run JavaScript in a controlled sandbox to process data.
+- Search entries by keyword or meaning, read linked entries and backlinks, list tags, and review writing and mood statistics;
+- Create, update, and delete entries and categories — including setting an entry's date and time, or appending and prepending text without losing existing content;
+- Remember preferences and lasting notes you tell it.
 
 ::: warning Tool permissions
 The default **Ask before changes** mode confirms writes and deletions. **Auto edit** confirms only destructive actions such as overwriting entry text; **Full access** runs tools without asking. Choose the mode in AI assistant settings or for an individual conversation.
 :::
+
+## Hide the assistant
+
+If you prefer a distraction-free diary without AI features, you can turn off the assistant under **Settings → AI assistant**. Its entry points will stay hidden until you turn it back on there.
+
+## Local MCP server (Android)
+
+On Android, Moodiary also includes an optional local **MCP server** so external MCP clients can read, search, and edit your diary using the same shared tool set — see [MCP server](../services/mcp).
 
 ## Privacy
 

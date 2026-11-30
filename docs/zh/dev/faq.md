@@ -16,10 +16,6 @@
 fvm dart tool/task.dart clean
 ```
 
-### 构建时报编辑器资源缺失
-
-`moodiary_editor` 的 WebView 资源由构建钩子在首次 run/build 时生成，需要 **corepack** 在 `PATH` 中。缺少时运行 `npm install -g corepack`，再到编辑器目录确认 `corepack pnpm --version` 可用。
-
 ### `gen-rust` 拒绝执行
 
 `flutter_rust_bridge_codegen` CLI 版本与 pubspec 钉定版本不一致。安装匹配版本：
@@ -35,8 +31,8 @@ cargo install flutter_rust_bridge_codegen --version 2.13.0 --locked
 ### Gradle / Android 构建失败
 
 - 确认 JDK 为 **21**（守护进程 JVM 已被 `gradle-daemon-jvm.properties` 固定）；
-- Android SDK 需 API 36 与 NDK 28.2.13676358；
-- Gradle 发行版通过腾讯镜像下载，网络受限时可能需要自行配置代理。
+- Android SDK 需 API 36 与 NDK 28.2.13676358（AGP 9.3.1 / Gradle 9.5.0）；
+- 若下载 Gradle 发行版超时，请为 `services.gradle.org` 配置网络代理。
 
 ### Rust 工具链不对
 
@@ -62,17 +58,9 @@ cargo install flutter_rust_bridge_codegen --version 2.13.0 --locked
 
 ## 测试
 
-### 迁移测试被 skip
-
-旧版数据库迁移测试需要动态库路径：
-
-```bash
-export ISAR_TEST_DYLIB=/path/to/libisar.dylib
-```
-
 ### 测试互相影响
 
-依赖 `getIt` 的测试需要调用 `tearDown(getIt.reset)`，并在 `setUp` 里注册 fake。
+每个测试用例单独创建 `ProviderContainer.test(retry: (_, _) => null, overrides: [...])`（或新的 `ProviderScope`），避免 provider 状态在用例间泄漏；涉及进程级门面（如 `KVStore`）时，在 `tearDown` 中重置。
 
 ## 其它
 

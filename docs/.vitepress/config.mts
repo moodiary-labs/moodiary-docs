@@ -112,6 +112,7 @@ export default defineConfig({
                 { text: 'S3 / MinIO', link: '/services/s3' },
                 { text: 'LAN Sync', link: '/services/lan' },
                 { text: 'AI Models', link: '/services/ai' },
+                { text: 'MCP Server', link: '/services/mcp' },
               ],
             },
           ],
@@ -136,12 +137,6 @@ export default defineConfig({
                 { text: 'Common Commands', link: '/dev/workflow' },
                 { text: 'Code Generation', link: '/dev/codegen' },
                 { text: 'Testing', link: '/dev/testing' },
-              ],
-            },
-            {
-              text: 'Releasing',
-              items: [
-                { text: 'Release Process', link: '/dev/release' },
                 { text: 'FAQ', link: '/dev/faq' },
               ],
             },
@@ -206,7 +201,7 @@ export default defineConfig({
               text: '记录',
               items: [
                 { text: '编辑日记', link: '/zh/guide/writing' },
-                { text: '分类、检索与日历', link: '/zh/guide/organize' },
+                { text: '分类、标签与检索', link: '/zh/guide/organize' },
                 { text: '天气、地点与足迹', link: '/zh/guide/weather-and-places' },
                 { text: 'AI 助手', link: '/zh/guide/assistant' },
               ],
@@ -237,6 +232,7 @@ export default defineConfig({
                 { text: 'S3 / MinIO', link: '/zh/services/s3' },
                 { text: '局域网同步', link: '/zh/services/lan' },
                 { text: 'AI 大模型', link: '/zh/services/ai' },
+                { text: 'MCP 服务', link: '/zh/services/mcp' },
               ],
             },
           ],
@@ -261,12 +257,6 @@ export default defineConfig({
                 { text: '常用命令', link: '/zh/dev/workflow' },
                 { text: '代码生成', link: '/zh/dev/codegen' },
                 { text: '测试', link: '/zh/dev/testing' },
-              ],
-            },
-            {
-              text: '发布',
-              items: [
-                { text: '发布流程', link: '/zh/dev/release' },
                 { text: '常见问题', link: '/zh/dev/faq' },
               ],
             },

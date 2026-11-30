@@ -35,6 +35,8 @@ LAN transfers use encrypted archives with a pairing code. [Local backups](./expo
 
 Third-party API keys (weather, maps, AI) are stored in the system's secure storage and sent to the relevant provider to authenticate requests. Moodiary excludes them from [backups](./export-import#backup) and sync data; re-enter them on a new device.
 
+On Android, the optional [local MCP server](../services/mcp) is off by default. Every request requires a Bearer token, and access is limited to loopback (`127.0.0.1`) unless you explicitly enable LAN access (which is unencrypted HTTP and meant only for trusted networks). Note that App Lock only protects the app interface — while the MCP server is running, authenticated clients can still read and edit entries even if the app is locked; turn off the server when you no longer need it.
+
 ## Before uninstalling
 
 Uninstalling the app can remove your local diary. First [export a backup](./export-import#backup) or confirm that a complete copy is available elsewhere.

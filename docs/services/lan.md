@@ -14,7 +14,7 @@ Discovery uses mDNS; you can also enter the receiver's displayed address manuall
 ## Transfer security
 
 - Data is packed into entry-level **AES-256**-encrypted archives before transfer.
-- A protocol version check rejects incompatible peers. Keep both devices on the same app version.
+- A protocol version check rejects incompatible peers. Keep both devices on the same app version (2.10.0 uses protocol v5 and cannot transfer with 2.9.2 or earlier).
 
 ## Notes
 

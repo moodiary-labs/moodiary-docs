@@ -17,13 +17,14 @@ These conventions are what keep more than 30 packages consistent as they evolve.
 - Mark test-only symbols with `@visibleForTesting`.
 - Reserve `show` for the cases where it genuinely cannot be avoided (FRB output, third-party re-exports, picker skins).
 
-## Dependency injection: get_it + injectable
+## Dependency injection and state: Riverpod 3
 
-- Put binding annotations on the **implementation class** (`@Singleton(as:)` and friends).
-- There is a single `configureDependencies` in the whole repository (`mobile/lib/app/di/di.dart`); infrastructure packages hook in as micro-modules.
-- Always resolve with `getIt<X>()`; production registrations are generated except for the sync session scope. Tests may register fakes directly.
-- Do not use `@PostConstruct` — startup logic belongs in the bootstrap in `main`.
-- After changing an annotation you must run `fvm dart tool/task.dart build-runner`, and the generated files need to be committed.
+- Use generated `@riverpod` / `@Riverpod` providers for DI and state.
+- `mobile/lib/main.dart` mounts a single `ProviderScope(retry: (_, _) => null, overrides: buildMobilePortOverrides())`.
+- Shared packages declare unimplemented keepAlive port providers (such as file picking, HEIF decoding, notification permissions, sharing, and video playback); bind them in `mobile/lib/app/di/overrides.dart`.
+- Process-level facades such as `AppLogger`, `PlatformService`, `KVStore` / `SecureKVStore`, `Fast*Runtime`, and `LegacyDatabaseGuard` remain outside Riverpod.
+- `tool/check_layers.dart` forbids manual `ProviderContainer` / `UncontrolledProviderScope` construction in production `lib/`.
+- After changing provider definitions, run `fvm dart tool/task.dart build-runner` and commit the generated files.
 
 ## Routing: go_router + extra
 
@@ -39,13 +40,12 @@ These conventions are what keep more than 30 packages consistent as they evolve.
 - App strings live in `i18n/flutter`; mui strings live in its own `lib/src/i18n`. After editing a `*.i18n.json`, run `fvm dart tool/task.dart i18n` and commit the generated files.
 - Text aimed at models (prompts, tool descriptions) is hardcoded in English and stays out of i18n.
 - `mui` ships its own separate slang output (`context.muiL10n`).
-- Editor translations in `i18n/web/{zh,en}.json` are bundled as-is and need no slang generation.
 
 ## KV storage
 
 - `IKVStorage.set / remove / clear` are synchronous and return `void`.
 - Keys only support `int / bool / double / String / List<String>`.
-- Secrets (PINs, API keys) go in `MoodiarySecureKVs`.
+- Widgets watch `kvValueProvider(key)` or `kvValueOrProvider(key, fallback)` in `moodiary_storage`; secrets (PINs, API keys) live in `MoodiarySecureKVs` and are watched via `secretKvProvider(key)` (invalidate after writes).
 - The app lock passcode always goes through `AppLockPin` — never read or write `password` directly.
 
 ## Rust and native libraries
@@ -56,9 +56,10 @@ These conventions are what keep more than 30 packages consistent as they evolve.
 - Opaque handles (such as `CancelToken`) cannot cross `.so` boundaries: each library constructs its own, after initializing that library's runtime.
 - Use each package's runtime entry point; images initialize at startup through `FastImageRuntime.init()`, while other runtimes use `ensureInitialized()` (crypto initializes through its facade).
 - Custom Kotlin / Swift integrations use Pigeon in `moodiary_native`; regenerate them with `fvm dart tool/task.dart pigeon`.
+- New iOS native frameworks need privacy-manifest coverage: check `mobile/ios/scripts/embed_framework_privacy_manifests.sh` and `mobile/ios/PrivacyManifests/` (`fast*` frameworks use `rust.xcprivacy`).
 
 ## Commits and versions
 
-- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), which the local release script uses to generate the CHANGELOG.
-- To keep a PR out of the CHANGELOG, put `Changelog: skip` in the body of the squashed commit, or use one of the skipped scopes (`chore(deps|readme|pr|pull)`).
+- Commit and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), which are used for PR labels and CHANGELOG generation.
+- To keep a PR out of the CHANGELOG, add `Changelog: skip` in the commit body or use a skipped scope (`chore(deps|readme|pr|pull)`); see `cliff.toml` for the exact rules.
 - Keep dependency versions pinned, including melos in the root `pubspec.yaml`, and align shared native pins across packages.

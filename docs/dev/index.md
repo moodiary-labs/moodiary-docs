@@ -7,7 +7,7 @@ Moodiary is an open-source project (AGPL-3.0), and contributions of every kind a
 - **Report problems**: file bugs on [GitHub Issues](https://github.com/ZhuJHua/moodiary/issues), and include your device model, OS version, app version and the steps to reproduce.
 - **Suggest features**: feature requests go through Issues as well — search first to see whether the discussion already exists.
 - **Improve the docs**: this site lives in the [moodiary-docs](https://github.com/ZhuJHua/moodiary-docs) repository, so you can simply open a Pull Request (every page has an "Edit this page on GitHub" link in the bottom-right corner).
-- **Translate**: the app uses [slang](https://pub.dev/packages/slang), with app sources in `i18n/flutter` and editor translations in `i18n/web` (mui has its own strings).
+- **Translate**: the app uses [slang](https://pub.dev/packages/slang), with app sources in `i18n/flutter` (`mui` has its own strings).
 - **Write code**: start by reading [Development environment](./setup) and [Coding conventions](./conventions).
 
 ## Development workflow at a glance

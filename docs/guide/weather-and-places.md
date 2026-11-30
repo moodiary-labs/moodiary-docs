@@ -22,6 +22,8 @@ QWeather offers a free tier for individual developers, which is more than enough
 
 You can save places you go often — home, the office, the gym — and pick them with one tap when writing, instead of locating yourself each time. Manage your places on the **Place management** screen.
 
+If you end up with duplicate places, select them in **Place management** and tap **Merge**: pick which place to keep and adjust its name, and all related entries will point to it. You can also undo the merge right away if needed.
+
 ### Footprint map
 
 The map screen drops a pin at every place you've recorded; tap one to read what you wrote that day.

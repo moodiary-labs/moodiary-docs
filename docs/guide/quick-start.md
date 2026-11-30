@@ -6,9 +6,9 @@ This guide gets you to your first entry in five minutes.
 
 Open the app and tap the **New** button in the bottom-right corner:
 
-1. Type a title and body. The body supports mixed text and images, and Markdown syntax too;
-2. Tap the icons in the toolbar to insert an image, audio, or video;
-3. Pick a [category](./organize#categories) for the entry so you can find it later;
+1. Start writing right away — there is no separate title field, though you can begin with a heading if you like. The editor supports rich text and Markdown shortcuts;
+2. Tap the icons in the toolbar to insert images, audio, video, or file attachments;
+3. Pick a [category](./organize#categories) or add [tags](./organize#tags) so you can find the entry later;
 4. Changes are saved automatically; check the save status before leaving.
 
 Entries are saved to your local database without a network connection.
@@ -26,7 +26,8 @@ Tap the search box at the top of the home screen and type a keyword to run a ful
 Open **Settings**, where you can:
 
 - Switch between light and dark mode, and choose an accent color (the default is grayscale) under **Display**;
-- Import your own fonts, including variable fonts, under **Font**.
+- Import your own fonts, including variable fonts, under **Font**;
+- Set up local [writing reminders](./writing#writing-reminders) under **Diary reminders** if you'd like a daily nudge.
 
 ## 5. Where to go next
 

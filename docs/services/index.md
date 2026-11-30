@@ -10,6 +10,7 @@ Writing and browsing work offline. Configure weather, maps, AI, and model downlo
 | [S3 / MinIO](./s3) | Sync and back up via object storage | Optional |
 | [LAN sync](./lan) | Direct peer-to-peer sync on the same network | No setup needed |
 | [AI models](./ai) | Providers powering AI assistant chat | Required for chat; self-hosted Ollama works |
+| [MCP server](./mcp) | Local MCP server for external clients (Android only) | Optional |
 
 ::: tip Privacy
 Requests go directly from the app to the provider. Keys are kept in system secure storage and sent to the relevant service for authentication; they are excluded from [backups](../guide/export-import#backup) and sync data.
