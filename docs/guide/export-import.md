@@ -17,7 +17,7 @@ Embedded media travels with the text, and long-image export keeps your layout in
 
 ## Backup
 
-Under **Me → Import & export**, export a backup containing your entries, categories, places, and referenced media. The archive can:
+Under **Me → Import & export**, export a backup containing your entries, categories, tags, places, and referenced media. The archive can:
 
 - Be stored on your device or any cloud drive;
 - Be restored on another device through the same page.
@@ -32,8 +32,12 @@ Make a full backup before switching devices and before any major version update.
 
 Two sources are supported:
 
-- **Markdown archive**: package another app's Markdown export into a zip and import it;
+- **Markdown archive**: package another app's Markdown export into a zip (or select a single `.md` file) and import it. If a file includes a legacy `title` in its front matter, it is kept as a level-1 heading in the body;
 - **Local backup**: restore a backup created by Moodiary.
+
+::: warning Legacy backups (2.7.3 and earlier)
+Backup ZIPs created by **2.7.3 or earlier** cannot be imported directly into 2.10.0. Restore the backup in 2.7.3, update to 2.9.2 to migrate your data, and then update to 2.10.0.
+:::
 
 ## Sharing
 

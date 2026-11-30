@@ -33,6 +33,11 @@ Open [Moodiary on the App Store](https://apps.apple.com/app/id6740092321) and in
 Keep a [backup](./export-import#backup) before updating. You do not need to uninstall the app.
 :::
 
+### Upgrading from older versions
+
+- **Android 2.7.3 and earlier**: legacy database (Isar) migration was removed in 2.10.0. If you are on **2.8.1 or later**, you can update directly. If you are still on **2.7.3 or earlier**, update to **2.9.2** first without uninstalling, open the app to finish migrating, and then update to 2.10.0. If you already installed 2.10.0 directly, the app opens a notice screen with your old data untouched: you can choose to continue without it, or export a 2.7.3-importable backup ZIP, **share and save a copy outside the app and verify it is accessible before uninstalling 2.10.0** (otherwise uninstalling removes the ZIP along with your old data), then install 2.7.3 to restore the ZIP, update to 2.9.2 without uninstalling to migrate, and finally update to 2.10.0.
+- **Sync and LAN compatibility**: 2.10.0 upgrades cloud sync (v4), LAN transfer (v5), and local backups. LAN transfer with 2.9.2 or earlier stops working immediately once a device updates to 2.10.0. For cloud sync, once a 2.10.0 device syncs with your remote and upgrades it, 2.9.2 and earlier can no longer sync with that remote. Update all your devices to 2.10.0.
+
 ## Where your data lives
 
 Entries and metadata are stored in a local SQLite database; media files are stored separately in the app's private directory. Uninstalling the app **deletes your local entries and media**, so:

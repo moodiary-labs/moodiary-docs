@@ -1,29 +1,45 @@
 # Editing entries
 
-Moodiary's editor is built on **TipTap** and runs in a native WebView, balancing rich-text power with smooth performance.
+Moodiary uses a native **Flutter** rich-text editor compatible with the TipTap format, designed to open quickly and feel responsive while writing.
 
 ## How to input
 
-- **WYSIWYG**: format your text as in any document — the toolbar sets headings, bold, lists, quotes, and more.
-- **Markdown syntax**: if you prefer Markdown, just type `# Heading`, `- list`, or `**bold**`, and the editor converts it on the fly.
+- **WYSIWYG**: format your text as in any document — the toolbar sets headings, bold, lists, quotes, code blocks, tables, and more.
+- **Markdown syntax**: if you prefer Markdown, type `# Heading`, `- list`, or `**bold**`, and the editor converts it on the fly.
+- **Pasting formatted text**: pasted rich text or Markdown is formatted automatically, with a quick option to restore the original text or switch to plain text.
 
-## Insert media
+## Insert media and files
 
 Entries aren't just text. From the editor toolbar you can insert:
 
 - **Images**: pick from your album or take a photo on the spot;
-- **Audio** and **video**: handy for capturing a sound or a clip.
+- **Audio** and **video**: handy for capturing a sound or a clip;
+- **Files**: attach documents or other files to keep alongside your notes.
 
-Media files are stored in the app's data directory and managed together in the [media library](./organize#media-library).
+Media and file attachments are stored in the app's data directory and managed together in the [Library](./organize#library).
 
-## Title, category and weather
+## Category, tags, mood and weather
+
+Entries do not have a separate title field — you can start writing right away, or use a heading on the first line if you prefer. The home list displays a preview snippet from your text.
 
 On an entry's edit screen you can set:
 
-- **Title**: the first thing you see in the list;
 - **Category**: groups entries on the same theme — see [categories](./organize#categories);
+- **Tags**: add one or more tags to cross-cut topics — see [tags](./organize#tags);
 - **Mood**: choose one of five levels, from Awful to Great, or leave it blank — see [Mood insights](./organize#mood-insights);
 - **Weather and place**: choose them manually, or have them filled in automatically after you configure [QWeather](../services/weather).
+
+## Writing reminders
+
+If you want a quiet reminder to jot something down, open **Settings → Diary reminders**:
+
+- Add one or more reminder times and choose how they repeat (every day, weekdays, weekends, or specific days of the week);
+- Choose whether tapping a notification opens the app or starts a new entry directly;
+- Send a test notification to confirm delivery. Reminders are scheduled locally on your device.
+
+::: tip Android note
+On some Android phones, you may need to allow auto-start or exclude Moodiary from battery restrictions in system settings so reminders arrive on time.
+:::
 
 ## Delete and trash
 

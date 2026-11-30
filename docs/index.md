@@ -24,9 +24,9 @@ features:
   - title: Offline-first
     details: Write and read offline. Your entries are stored locally, with no ads or data collection.
   - title: Rich text
-    details: Combine text, images, audio and video. Use Markdown shortcuts as you write.
+    details: Combine text, images, audio, video, and files. Use Markdown shortcuts as you write.
   - title: Search and moods
-    details: Organize entries by category, find them with full-text or local semantic search, and follow your mood trends.
+    details: Organize entries with categories and tags, find them with full-text or local semantic search, and follow your mood trends.
   - title: Backup and sync
     details: Back up locally or sync through WebDAV, S3 / MinIO and LAN transfer, with optional end-to-end encryption.
   - title: Themes and fonts

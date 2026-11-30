@@ -24,9 +24,9 @@ features:
   - title: 离线优先
     details: 离线也能书写和阅读。日记保存在本地，无广告、不收集数据。
   - title: 富文本
-    details: 支持图文混排、音频和视频，也能使用 Markdown 快捷输入。
+    details: 支持图文混排、音视频与文件附件，也能使用 Markdown 快捷输入。
   - title: 搜索与心情
-    details: 按分类整理日记，使用全文或本地语义搜索查找内容，并查看心情变化趋势。
+    details: 用分类与标签整理日记，通过全文或本地语义搜索查找内容，并查看心情变化趋势。
   - title: 备份与同步
     details: 支持本地备份、WebDAV、S3 / MinIO 与局域网传输，可启用端到端加密。
   - title: 主题与字体

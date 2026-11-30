@@ -7,7 +7,7 @@ Moodiary 是一个开源项目（AGPL-3.0），欢迎任何形式的参与。
 - **反馈问题**：在 [GitHub Issues](https://github.com/ZhuJHua/moodiary/issues) 提交 Bug，请附上设备型号、系统版本、应用版本与复现步骤。
 - **提出建议**：功能建议同样走 Issues，先搜索一下是否已有类似讨论。
 - **改进文档**：本站文档位于 [moodiary-docs](https://github.com/ZhuJHua/moodiary-docs) 仓库，直接提交 Pull Request 即可（每页右下角有「在 GitHub 上编辑此页」入口）。
-- **翻译**：应用文案基于 [slang](https://pub.dev/packages/slang) 管理，应用翻译源文件在 `i18n/flutter`，编辑器翻译在 `i18n/web`（mui 自带文案）。
+- **翻译**：应用文案基于 [slang](https://pub.dev/packages/slang) 管理，应用翻译源文件位于 `i18n/flutter`（`mui` 自带文案）。
 - **提交代码**：请先阅读 [开发环境](./setup) 与 [编码约定](./conventions)。
 
 ## 开发流程概览

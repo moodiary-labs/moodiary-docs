@@ -12,7 +12,11 @@ Open **Me → Sync and backup** to configure a sync method.
 | **WebDAV** | Cloud drives like Jianguoyun, Nextcloud | Server address, account |
 | **S3 / MinIO** | Self-hosted object storage, most flexible capacity | Endpoint, keys |
 
-All three methods support **incremental transfer**, syncing entry updates and missing media.
+All three methods support **incremental transfer**, syncing entries, categories, tags, places, and missing media. Once cloud sync is configured, you can also **pull down on the home list** to trigger a sync directly.
+
+::: warning Sync format in 2.10.0
+2.10.0 upgrades cloud sync (v4) and LAN transfer (v5). LAN transfer with 2.9.2 or earlier is incompatible as soon as a device updates to 2.10.0, even without cloud sync. For cloud sync, once 2.10.0 syncs with your remote and upgrades it, 2.9.2 and earlier can no longer sync with that remote. Update all devices to 2.10.0.
+:::
 
 ## End-to-end encryption
 

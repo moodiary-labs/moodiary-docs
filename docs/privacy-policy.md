@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Effective date: November 2, 2026**
+**Effective date: November 30, 2026**
 
 Moodiary (the "App") is an open-source diary app developed by ZhuJHua and community contributors (collectively, "we" or "the Developer"). The [source code](https://github.com/ZhuJHua/moodiary) is publicly available for inspection and verification.
 
@@ -27,7 +27,7 @@ The App keeps the following in its private storage:
 
 API keys and sync credentials are stored in the secure storage provided by the operating system. The app lock stores only an irreversible value derived from your password using Argon2id. Biometric authentication is performed by the operating system; the App cannot access your face or fingerprint data.
 
-On-device features such as semantic search and mood suggestions run entirely on your device and do not send diary content anywhere.
+On-device features such as semantic search run entirely on your device and do not send diary content anywhere.
 
 ## Data That Leaves Your Device
 
@@ -37,8 +37,9 @@ The App may contact the services listed below. Any network request necessarily e
 | --- | --- | --- |
 | AI service provider you configure | When you send a message to the AI assistant | Your message and attachments, conversation context, diary content the assistant reads through tool calls, and the API key used for authentication |
 | [models.dev](https://models.dev/) | When you browse or select preset AI providers and models | Requests for the model catalog and provider logos; no diary content |
-| WebDAV or S3 service you configure | When you sync or back up | Entries, categories, media files and sync credentials. With end-to-end encryption enabled, the provider can only access ciphertext |
-| The device you pair with on the same local network | When you start a local transfer and complete pairing | Entries, categories and media the other device doesn't have yet. Transfers are encrypted with a key derived from the pairing code |
+| WebDAV or S3 service you configure | When you sync or back up | Entries, categories, tags, media files and sync credentials. With end-to-end encryption enabled, the provider can only access ciphertext |
+| The device you pair with on the same local network | When you start a local transfer and complete pairing | Entries, categories, tags and media the other device doesn't have yet. Transfers are encrypted with a key derived from the pairing code |
+| MCP client you connect (Android only) | When you enable the local MCP server and authenticate a client with your access token | Diary content, categories, tags, statistics, and media accessed by tool calls, as well as entry excerpts, timestamps, dates, and IDs returned by MCP prompts (such as `find_connections`) and prompt argument completions. Loopback is the default; optional LAN access uses unencrypted HTTP |
 | [QWeather](https://www.qweather.com/) or an API endpoint you specify | When the App fetches weather or location data for an entry, after configuration | Coordinates, language settings, and your API key |
 | [OpenStreetMap](https://www.openstreetmap.org/) or [Tianditu](https://www.tianditu.gov.cn/) | When you select that map source and view the map | Tile requests, which reveal the area you are viewing; Tianditu also receives your API key |
 | [Hugging Face](https://huggingface.co/) or a download source you specify | When you download an on-device model | Requests to download model files; no diary content |
@@ -61,6 +62,7 @@ The permissions below are requested only when you use the corresponding feature,
 | Location (while in use) | Add location and weather information to entries. The App does not access your location in the background or track it continuously |
 | Face ID or fingerprint | Unlock the App when the app lock is enabled |
 | Local network | Transfer diary data with another device on the same Wi-Fi network |
+| Notifications | Deliver local diary reminders when enabled, and show an ongoing notification while the Android MCP server is running |
 
 ## Data Retention and Deletion
 

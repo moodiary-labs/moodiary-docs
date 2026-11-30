@@ -1,10 +1,18 @@
-# Categories, search and calendar
+# Categories, tags, search and calendar
 
-Use categories, search, and the calendar to revisit your entries.
+Use categories, tags, search, and the calendar to organize and revisit your entries.
 
 ## Categories
 
-Create and manage categories under **Me → Categories**, and assign an entry to one when writing. The home list can be filtered by category.
+Create and manage categories under **Me → Categories**, and assign an entry to one when writing. You can filter the home list by category from the sidebar drawer. Deleting a category keeps all of its entries and leaves them uncategorized.
+
+## Tags
+
+Unlike categories, an entry can carry multiple **tags**. You can pick or create tags while editing an entry, filter by tag in the home sidebar drawer (which also searches both categories and tags), or manage them under **Me → Tags**:
+
+- Rename a tag to update it everywhere; renaming to an existing tag name merges the two;
+- Delete a tag to remove it from all entries, including those in the recycle bin;
+- Tags sync across devices alongside your entries and categories.
 
 ## Full-text search
 
@@ -32,9 +40,9 @@ Choose one of five mood levels when writing, or leave it blank. Open **Me → Mo
 
 Upgrading to 2.9.0 converts earlier mood values into levels. Scene values such as Study and Travel become tags.
 
-## Media library
+## Library
 
-Every image, audio clip, and video you've ever inserted shows up in the **Media library**, where you can browse by type or jump straight to the entry that uses it.
+Every image, video, audio clip, and file attachment you've inserted appears in **Me → Library**. You can browse by type, rename files, open attachments with other apps, or jump straight to the entry that uses them.
 
 ## Trash
 

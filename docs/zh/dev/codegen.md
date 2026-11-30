@@ -8,7 +8,7 @@
 fvm dart tool/task.dart build-runner
 ```
 
-依次在所有依赖 `build_runner` 的 workspace 包中执行生成，然后运行 `dart format .`。修改 injectable 绑定、Freezed 模型、JSON 序列化或 drift 表后执行；只跑 `mobile/` 会漏掉包内输入。
+依次在所有依赖 `build_runner` 的 workspace 包中执行生成，然后运行 `dart format .`。修改 Riverpod provider、Freezed 模型、JSON 序列化或 drift 表后执行；只跑 `mobile/` 会漏掉包内输入。
 
 ## Rust FFI 绑定（flutter_rust_bridge）
 
@@ -25,7 +25,7 @@ fvm dart tool/task.dart gen-rust
 fvm dart tool/task.dart i18n
 ```
 
-修改应用源文件 `i18n/flutter/*.i18n.json` 或 mui 的 `lib/src/i18n/*.i18n.json` 后执行。应用输出位于 `moodiary_i18n`。编辑器翻译 `i18n/web/{zh,en}.json` 直接打包，不需要 slang 生成。CI 不检查 slang 产物是否最新。
+修改应用源文件 `i18n/flutter/*.i18n.json` 或 mui 的 `lib/src/i18n/*.i18n.json` 后执行。应用输出位于 `moodiary_i18n`。CI 不检查 slang 产物是否最新。
 
 ## 平台绑定（Pigeon）
 
@@ -33,7 +33,7 @@ fvm dart tool/task.dart i18n
 fvm dart tool/task.dart pigeon
 ```
 
-修改 `packages/foundation/moodiary_native/pigeons/*.dart` 后执行，重新生成 Dart 及配置的平台 Kotlin / Swift 绑定。
+修改 `packages/core/moodiary_native/pigeons/*.dart` 后执行，重新生成 Dart 及配置的平台 Kotlin / Swift 绑定。
 
 ## 数据库迁移（drift）
 
@@ -56,6 +56,6 @@ fvm dart tool/task.dart gen  # gen-rust + i18n + pigeon
 
 `tool/check_generated.dart` 在 `analyze` 与 CI 中运行，检查 FRB 版本、两侧绑定 hash、共享 crate 钉定版本，以及各原生包的工具链 channel、FRB / ffigen 版本；并不要求每个 crate 的 `Cargo.toml` 完全相同。
 
-原生库通过 **Native Assets build hooks** 编译，缓存位于 `.dart_tool/hooks_runner/`。若 `flutter clean` 后构建仍陈旧，可运行 `fvm dart tool/task.dart clean` 清理该缓存与编辑器资源。
+原生库通过 **Native Assets build hooks** 编译，缓存位于 `.dart_tool/hooks_runner/`。若 `flutter clean` 后构建仍陈旧，可运行 `fvm dart tool/task.dart clean` 清理该缓存。
 
-编辑器与许可证清单钩子跳过宿主目标构建；Rust 钩子仍会为宿主编译，CI 的 Dart job 通过 `hooks.user_defines.<pkg>.build_assets: false` 禁用它们。Dart 测试不加载这些 Rust 库，但需要 `sqlite3_simple`、`sqlite3_vec` 与 `flutter_js` 的宿主 code assets。
+许可证清单钩子跳过宿主目标构建；Rust 钩子仍会为宿主编译，CI 的 Dart job 通过 `hooks.user_defines.<pkg>.build_assets: false` 禁用它们。Dart 测试不加载这些 Rust 库，但需要 `sqlite3_simple` 与 `sqlite3_vec` 的宿主 code assets。

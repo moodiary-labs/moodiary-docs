@@ -16,10 +16,6 @@ The build hook cache lives in `.dart_tool/hooks_runner/`, and `flutter clean` do
 fvm dart tool/task.dart clean
 ```
 
-### The build complains that editor assets are missing
-
-The WebView assets for `moodiary_editor` are produced by a build hook on the first run/build, which needs **corepack** on `PATH`. If missing, run `npm install -g corepack`; then check `corepack pnpm --version` from the editor directory.
-
 ### `gen-rust` refuses to run
 
 The `flutter_rust_bridge_codegen` CLI doesn't match the version pinned in the pubspec. Install the matching one:
@@ -35,8 +31,8 @@ Use `fvm dart tool/task.dart run -- --flavor production` (or `alpha`). `build-ap
 ### The Gradle / Android build fails
 
 - Check that your JDK is **21** (the daemon JVM is pinned by `gradle-daemon-jvm.properties`).
-- The Android SDK needs API 36 and NDK 28.2.13676358.
-- The Gradle distribution is downloaded from a Tencent mirror, so you may need to configure a proxy on a restricted network.
+- The Android SDK needs API 36 and NDK 28.2.13676358 (AGP 9.3.1 / Gradle 9.5.0).
+- If Gradle download times out on a restricted network, configure a proxy for `services.gradle.org`.
 
 ### The Rust toolchain is wrong
 
@@ -62,17 +58,9 @@ Referring to a copy key through a local alias throws the analyzer off. Spell out
 
 ## Testing
 
-### The migration tests are skipped
-
-The legacy database migration tests need a path to the dynamic library:
-
-```bash
-export ISAR_TEST_DYLIB=/path/to/libisar.dylib
-```
-
 ### Tests interfere with each other
 
-Tests that rely on `getIt` need `tearDown(getIt.reset)`, with the fakes registered in `setUp`.
+Create a fresh `ProviderContainer.test(retry: (_, _) => null, overrides: [...])` (or a new `ProviderScope`) for each test so provider state does not leak across test cases. For process-level facades such as `KVStore`, reset them in `tearDown`.
 
 ## Anything else
 
